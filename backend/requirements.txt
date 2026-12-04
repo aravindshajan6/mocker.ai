@@ -1,4 +1,4 @@
-fastapi==0.120.4
+fastapi==0.133.0
 uvicorn[standard]==0.34.2
 sqlalchemy[asyncio]==2.0.41
 asyncpg==0.30.0
@@ -14,8 +14,9 @@ anthropic==1.2.0
 fsrs==6.3.2
 pywebpush==2.4.0
 slowapi==0.1.10
-# Transitive deps pinned to patched releases (CVE fixes); starlette is bounded by fastapi.
-starlette==0.49.1
+# Transitive deps pinned to patched releases (CVE fixes); starlette must stay inside fastapi's range
+# (fastapi 0.133.0 is the first release that allows Starlette 1.x).
+starlette==1.3.1
 aiohttp==3.14.4
 certifi==2026.10.18
 urllib3==2.8.0
