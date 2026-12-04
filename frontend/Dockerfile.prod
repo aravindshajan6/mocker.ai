@@ -19,6 +19,11 @@ RUN npm run build
 
 FROM node:20-slim AS run
 WORKDIR /app
+# Pick up Debian security fixes published after the base image was built.
+RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
+# npm/npx are never used at runtime (CMD and HEALTHCHECK call node directly); the npm bundled in
+# the base image carries its own vulnerable deps (tar, cross-spawn, ...), so drop it.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 # `output: "standalone"` traces only the modules actually imported: 70 MB here versus 503 MB for a
 # production npm install. .next/cache (68 MB of build artefacts) is deliberately never copied.
